@@ -46,7 +46,7 @@ const BASE=[
 ['row','Seated Cable Row','Lưng','37,5kg','10–12',3,'reps','rowmachine'],['rowmachine','Unilateral Row Machine','Lưng','30kg/bên','10–12 mỗi bên',3],['lat','Lat Pulldown','Xô','37,5kg','10–12',2,'reps','pullup'],['pullup','Assisted Pull-up','Xô','Trợ lực phù hợp','6–10',2],
 ['shoulder','DB Shoulder Press','Vai','10kg/tay','8–12',2,'reps','shouldermachine'],['shouldermachine','Shoulder Press Machine','Vai','Tạ vừa sức','10–12',2],['lateral','DB Lateral Raise','Vai','5kg/tay','12–15',2,'reps','cablelateral'],['cablelateral','Cable Lateral Raise','Vai','Tạ nhẹ','12–15',2],['reversepec','Reverse Pec Deck (vai sau)','Vai','Nấc nhẹ, thử tải','12–15',2],['face','Face Pull','Vai','15–20kg','12–15',2],
 ['ez','EZ Bar Curl','Tay trước','15kg','10–12',2,'reps','hammer'],['hammer','DB Hammer Curl','Tay trước','5kg/tay','10–12',2],['pushdown','Triceps Pushdown','Tay sau','20kg','10–15',2,'reps','overheadtri'],['overheadtri','Overhead DB Triceps Extension','Tay sau','5kg','10–12',2],
-['squat','Barbell Back Squat','Đùi trước','10kg/bên + thanh đòn','8–10',2,'reps','squatmachine'],['squatmachine','Squat Machine','Đùi trước','15kg/bên','10–12',2],['legpress','Leg Press','Đùi trước','60–70kg','10–12',1,'reps','lunge'],['lunge','Reverse Lunge','Đùi trước','Không tạ','8 mỗi chân',1],['boxsquat','Bodyweight Box Squat','Đùi trước','Không tạ','10',2],
+['squat','Barbell Back Squat','Đùi trước','10kg/bên + thanh đòn','8–10',2,'reps','squatmachine'],['squatmachine','Squat Machine','Đùi trước','15kg/bên','10–12',2],['legpress','Leg Press','Đùi trước','60–70kg','10–12',1,'reps','lunge'],['legextension','Leg Extension','Đùi trước','20–25kg (thử nhẹ)','12–15',2],['lunge','Reverse Lunge','Đùi trước','Không tạ','8 mỗi chân',1],['boxsquat','Bodyweight Box Squat','Đùi trước','Không tạ','10',2],
 ['rdl','Barbell Romanian Deadlift','Đùi sau','5kg/bên + thanh đòn','8–10',2,'reps','dbrdl'],['dbrdl','Dumbbell RDL','Đùi sau','12,5kg/tay','8–10',2],['legcurl','Leg Curl','Đùi sau','30kg','10–12',2,'reps','slidingcurl'],['slidingcurl','Sliding Leg Curl','Đùi sau','Trọng lượng cơ thể','8–10',2],
 ['hip','Hip Thrust','Mông','50kg tổng','10–12',2,'reps','glute'],['glute','Glute Bridge','Mông','Không tạ hoặc nhẹ','12–15',2],['calf','Calf Raise trên Squat Machine','Bắp chân','70kg theo máy','12–15',2,'reps','singlecalf'],['singlecalf','Single-leg Calf Raise','Bắp chân','Không tạ','10–15 mỗi chân',2],
 ['stepdown','Step Down bục thấp','Chân / thăng bằng','Không tạ','6–8 mỗi chân',1],['balance','Single-leg Balance','Chân / thăng bằng','Không tạ','30 mỗi chân',2,'giây'],['plank','Plank','Core / bụng','Không tạ','45–60',2,'giây','deadbug'],['deadbug','Dead Bug','Core / bụng','Không tạ','10 mỗi bên',2],['walk','Đi bộ nhanh','Cardio','Nhẹ–vừa','10–15',1,'phút'],['bike','Đạp xe nhẹ / hồi phục','Cardio','Nhẹ','10–15',1,'phút']
@@ -94,6 +94,19 @@ const WORKOUT_CODES={
     optional:[
       {id:'stepdown',weight:'Không tạ',sets:1,target:'6–8 mỗi chân',rir:'',rest:'60 giây',hint:'Chỉ thực hiện nếu gối phải không đau và chân chưa mỏi; bục 10–15cm, hạ chậm, không thêm hiệp để bù.'},
       {id:'abduction',weight:'Thử tải nhẹ',sets:2,target:'12–15',rir:'3–4',rest:'60–90 giây',hint:'Tùy chọn, chưa cần thêm nếu chân hồi phục chậm hoặc vừa đánh cầu lông cường độ cao.'}
+    ]
+  },
+  'G261130-LR':{
+    date:'2026-11-30',plan:'legs',title:'Thứ Hai · LOWER RECOVERY',
+    note:'Đau nhẹ mông phải và đùi sau phải sau cầu lông T7; gối không đau. Lịch chân giảm tải có điều kiện, không phải buổi tập nặng. Đi bộ rất nhẹ 5–8 phút để kiểm tra trước. Tránh RDL, Hip Thrust, Leg Curl, Step Down và mọi động tác gây đau. Nếu đau tăng, đau nhói, đi khập khiễng hoặc yếu chân: dừng và nghỉ tập chân; theo dõi để được đánh giá chuyên môn nếu cần.',
+    main:[
+      {id:'legextension',weight:'20–25kg theo máy (thử tải nhẹ)',sets:2,target:'12–15',rir:'4–5',rest:'90–120 giây',hint:'Ưu tiên đùi trước, không cố ép rep. Nếu kéo căng/đau đùi sau hoặc mông phải khi ngồi máy thì bỏ bài ngay. Thử 1 set nhẹ trước.'},
+      {id:'calf',weight:'50–60kg theo máy (giảm từ 70kg)',sets:2,target:'12–15',rir:'3–4',rest:'90–120 giây',hint:'Chỉ tập nếu tư thế đứng máy không gây đau mông/đùi sau phải. Nâng-hạ chậm; không cần đến thất bại.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'30–45',rir:'',rest:'60 giây',hint:'Giữ bụng và mông ở mức đủ ổn định, không siết mạnh làm đau mông phải; bỏ nếu không thoải mái.'}
+    ],
+    optional:[
+      {id:'squatmachine',weight:'Không tạ hoặc tối đa 10kg/bên (thử nhẹ)',sets:2,target:'8–10',rir:'4–5',rest:'2–3 phút',hint:'CHỈ nếu hết khó chịu lúc khởi động và biên độ squat không đau; bắt đầu không tạ, không bắt buộc thực hiện. Nếu mông/đùi sau khó chịu, bỏ hoàn toàn.'},
+      {id:'walk',weight:'Đi bộ rất nhẹ, tốc độ thoải mái',sets:1,target:'10–15',rir:'',rest:'',hint:'Không cố đạt 6km/h; chỉ đi nếu bước không đau và không khập khiễng.'}
     ]
   }
 };
