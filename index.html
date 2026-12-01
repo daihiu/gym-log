@@ -139,6 +139,22 @@ const WORKOUT_CODES={
     optional:[
       {id:'walk',weight:'Đi bộ rất nhẹ, tốc độ thoải mái',sets:1,target:'10',rir:'',rest:'',hint:'Chỉ thực hiện nếu không đau khi đi bộ. Có thể dùng để khởi động trước các bài tập hoặc thả lỏng.'}
     ]
+  },
+  'G261201-UA':{
+    date:'2026-12-01',plan:'push',title:'Thứ Ba · UPPER A',
+    note:'Sau LOWER 30/11 có 13/17 hiệp tạ RIR 0–1 và mông phải/đùi sau phải đau nhẹ trước buổi. Hôm nay tập thân trên đầy đủ nhưng ưu tiên hồi phục, tuyệt đối không thêm hiệp để bù và không đến thất bại. Giữ RIR >=2–3; nếu mệt toàn thân hoặc vai/tay vẫn đau mỏi rõ, giảm mỗi bài 1 hiệp hoặc nghỉ. Nếu phải gồng chân phải khi bench gây đau, điều chỉnh tư thế hay bỏ bài.',
+    main:[
+      {id:'bench',weight:'7,5kg/bên + thanh đòn (giảm từ 10kg/bên)',sets:3,target:'8–10',rir:'2–3',rest:'2–3 phút',hint:'Bài chủ lực. Buổi 24/11: 10kg/bên × 8/8/8, set cuối RIR 0. Giảm tạ để kiểm soát RIR 2–3, không cố đủ reps. Không dùng lực đạp chân nếu làm đau mông/đùi sau phải.'},
+      {id:'incline',weight:'7,5kg/tay (giảm từ 10kg)',sets:2,target:'10–12',rir:'2–3',rest:'2 phút',hint:'Buổi 24/11: 10kg/tay 10/8, RIR 0–1. Giữ vai sau và thân vững, không đẩy đến thất bại.'},
+      {id:'lat',weight:'30kg',sets:2,target:'12–15',rir:'2–3',rest:'2 phút',hint:'26/11: 30kg × 12/12/14, hiệp cuối RIR 0. Chỉ làm 2 hiệp, dừng khi còn 2–3 reps.'},
+      {id:'row',weight:'37,5kg',sets:2,target:'10–12',rir:'2–3',rest:'2 phút',hint:'Tay nắm neutral grip quen dùng; 26/11 đạt 3 × 12, RIR 2/2/1. Không tăng tạ, không kéo đến giới hạn.'},
+      {id:'shoulder',weight:'5–7,5kg/tay (giảm từ 10kg)',sets:2,target:'8–10',rir:'3',rest:'2 phút',hint:'26/11: 10kg × 12/8/7 đều RIR 0. Giảm tạ rõ rệt, ưu tiên kỹ thuật; nếu vai còn mỏi, bỏ bài.'},
+      {id:'lateral',weight:'3–4kg/tay (nếu có)',sets:2,target:'12–15',rir:'2–3',rest:'90 giây',hint:'26/11: 5kg/tay ×12/12 RIR1/1. Dùng tạ nhẹ hơn nếu có, không nhún người hoặc đẩy đến thất bại.'},
+      {id:'pushdown',weight:'15–20kg (ưu tiên 15kg)',sets:2,target:'10–15',rir:'2–3',rest:'90–120 giây',hint:'26/11: 20kg ×15 rồi 25kg ×12/8, các hiệp sau RIR0. Bắt đầu 15kg và dừng ở RIR2–3. Không thêm bài tay sau phát sinh.'}
+    ],
+    optional:[
+      {id:'walk',weight:'Đi bộ rất nhẹ',sets:1,target:'5–10',rir:'',rest:'',hint:'Chỉ thực hiện khi mông/đùi sau phải không đau khi đi bộ. Cardio là tùy chọn, không bắt buộc.'}
+    ]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
