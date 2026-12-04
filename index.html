@@ -169,6 +169,23 @@ const WORKOUT_CODES={
     optional:[
       {id:'walk',weight:'Đi bộ nhẹ thoải mái',sets:1,target:'5–10',rir:'',rest:'',hint:'Chỉ đi bộ nếu mông và đùi sau phải không đau khi đi. Không bắt buộc; giữ sức cho cầu lông cuối tuần.'}
     ]
+  },
+  'G261207-LB':{
+    date:'2026-12-07',plan:'legs',title:'Thứ Hai · LOWER BODY',
+    note:'Mông và đùi sau phải đã hết đau theo log 03/12. Tuy nhiên có buổi cầu lông Thứ Bảy 05/12 trước lịch này: CHỈ tập đủ khi đi lại, squat không tạ và hip hinge đều không đau vào Thứ Hai. Khởi động 5–8 phút, 1–2 set nhẹ trước Squat. Nếu sau cầu lông đau trở lại, không cố theo code này: bỏ RDL/Hip/Leg Curl hoặc chuyển sang hồi phục. Mục tiêu RIR 3 ở mọi bài tạ; KHÔNG tập tới thất bại và KHÔNG thêm Leg Press/hiệp phụ khi đã đủ bài.',
+    main:[
+      {id:'squatmachine',weight:'10kg/bên để bắt đầu; tối đa 15kg/bên nếu RIR 3–4',sets:3,target:'8–10',rir:'3–4',rest:'2–3 phút',hint:'Buổi 30/11 đã đẩy 20kg/bên 10/10, RIR 1/0 dù đang muốn giảm tải. Làm một set khởi động nhẹ, bắt đầu 10kg/bên. Giảm reps hoặc tải khi không còn RIR 3. Tập đều hai chân, không lệch trọng tâm.'},
+      {id:'rdl',weight:'5kg/bên + thanh đòn (hoặc nhẹ hơn)',sets:2,target:'8–10',rir:'3',rest:'2–3 phút',hint:'Chỉ tập khi mông/đùi sau phải hoàn toàn không đau lúc gập hông. Hạ tạ chậm, giữ cột sống trung lập; dừng trước khi căng khó chịu. Không thêm set thứ ba.'},
+      {id:'legextension',weight:'20kg theo máy (thử tải)',sets:2,target:'12–15',rir:'3',rest:'90–120 giây',hint:'Buổi 30/11: 25kg 15/15 RIR 2/1 sau set đầu đổi tải; giữ 20kg trước để đảm bảo RIR 3. Không tăng giữa buổi chỉ vì hiệp đầu dễ.'},
+      {id:'hip',weight:'30kg tổng để bắt đầu',sets:2,target:'10–12',rir:'3',rest:'2 phút',hint:'30/11: 30kg x10/10, RIR 5/2. Chọn tạ để cả hai hiệp còn ít nhất 3 reps. Nếu mông phải đau sau cầu lông, bỏ bài.'},
+      {id:'legcurl',weight:'15–20kg hai chân theo máy (thử nhẹ)',sets:2,target:'10–12',rir:'3',rest:'90–120 giây',hint:'Tập hai chân nếu không đau. Lần trước có chênh lệch khi tập riêng từng chân; không cố cân tải hai bên bằng tập tới thất bại. Nếu đùi sau phải đau, bỏ bài.'},
+      {id:'calf',weight:'40–50kg theo máy',sets:2,target:'12–15',rir:'3',rest:'90–120 giây',hint:'30/11: 60kg x20/20/20 RIR 1/1/0. Giảm tải rõ, không cố 20 reps hoặc thêm hiệp thứ ba.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'45–60',rir:'',rest:'60 giây',hint:'Kiểm soát lưng và hông, không cố quá một phút. Nếu đau mông/đùi sau khi siết thân người thì dừng.'}
+    ],
+    optional:[
+      {id:'stepdown',weight:'Không tạ',sets:1,target:'6–8 mỗi chân',rir:'',rest:'60 giây',hint:'Chỉ thực hiện nếu cả hai chân và gối đều ổn sau cầu lông, không đau. Tùy chọn, không thêm nếu đã mệt.'},
+      {id:'walk',weight:'Đi bộ nhẹ, tốc độ thoải mái',sets:1,target:'5–10',rir:'',rest:'',hint:'Chỉ đi nếu không đau; dùng để khởi động hoặc thả lỏng. Không bắt buộc.'}
+    ]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
