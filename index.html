@@ -63,6 +63,7 @@ shoulder:{weight:'7,5–10kg/tay',rest:'2 phút',hint:'Mốc 10kg/tay × 10/7; g
 pec:{rest:'90 giây',hint:'Mốc 12/12'},ez:{rest:'90–120 giây',hint:'Mốc 12/10'},
 lightpress:{role:'CÓ ĐIỀU KIỆN',rir:'4–5',rest:'90–120 giây',hint:'Chỉ tập nếu chân hồi phục và gối không đau; hai tuần đầu chỉ thử bài này.'},lightcurl:{role:'CÓ ĐIỀU KIỆN',rir:'4–5',rest:'90 giây',hint:'Chỉ thêm sau hai tuần đầu nếu Leg Press nhẹ không ảnh hưởng cầu lông.'},stepdown:{hint:'Bục 10–15cm, hạ 2–3 giây, gối hướng theo bàn chân; bỏ nếu đau.'},abduction:{hint:'Chưa cần thêm trong hai tuần đầu nếu hồi phục chậm; mở đùi có kiểm soát, giữ 1 giây.'},balance:{hint:'Đứng gần điểm vịn, 30 giây mỗi chân.'},walk:{weight:'6km/h',hint:'Cường độ vừa, vẫn nói chuyện được; ưu tiên cardio hơn thêm tạ.'}
 };
+// Quy trình coach: Sau khi nhận log, nếu có buổi vận động xen giữa (đặc biệt cầu lông T7 trước LOWER T2), phải hỏi và chờ thông tin thời lượng, cường độ, đau và hồi phục của buổi xen giữa trước khi phát hành mã lịch kế tiếp. Không mặc định lịch tương lai khi còn dữ liệu quan trọng chưa có.
 // Các mã ngắn được ChatGPT đăng ký tại đây. Web nạp nguyên giáo án theo mã, không gọi server khi tập.
 const WORKOUT_CODES={
   'G261126-UB':{
@@ -185,6 +186,23 @@ const WORKOUT_CODES={
     optional:[
       {id:'stepdown',weight:'Không tạ',sets:1,target:'6–8 mỗi chân',rir:'',rest:'60 giây',hint:'Chỉ thực hiện nếu cả hai chân và gối đều ổn sau cầu lông, không đau. Tùy chọn, không thêm nếu đã mệt.'},
       {id:'walk',weight:'Đi bộ nhẹ, tốc độ thoải mái',sets:1,target:'5–10',rir:'',rest:'',hint:'Chỉ đi nếu không đau; dùng để khởi động hoặc thả lỏng. Không bắt buộc.'}
+    ]
+  },
+  'G261207-LB2':{
+    date:'2026-12-07',plan:'legs',title:'Thứ Hai · LOWER BODY (sau cầu lông 30 phút)',
+    note:'ĐÃ CÓ DỮ LIỆU CẦU LÔNG THỨ BẢY 05/12: chỉ đánh 30 phút, hiện không đau nhức. Tập LOWER đầy đủ với RIR 2–3, KHÔNG phá kỷ lục hoặc đến thất bại. Khởi động 5–8 phút, 1–2 hiệp làm nóng nhẹ ở Squat. Nếu đau mông phải/đùi sau phải quay lại, giảm hoặc bỏ bài gây đau. KHÔNG thêm Leg Press hoặc các set phát sinh; nghỉ đủ để giữ chất lượng buổi Upper A hôm sau.',
+    main:[
+      {id:'squatmachine',weight:'15kg/bên (khởi động 5–10kg/bên)',sets:3,target:'8–12',rir:'2–3',rest:'2–3 phút',hint:'Buổi 30/11: 20kg/bên x10/10 RIR1/0. Hôm nay bắt đầu 15kg/bên và dừng trước thất bại. Nếu RIR dưới 2 ngay set đầu, giảm tạ.'},
+      {id:'rdl',weight:'5kg/bên + thanh đòn',sets:2,target:'8–10',rir:'3',rest:'2–3 phút',hint:'Chỉ tập trong biên độ không đau, không cố kéo giãn đùi sau. Lưng trung lập, hạ có kiểm soát. Không thêm set thứ ba.'},
+      {id:'legextension',weight:'20–25kg theo máy',sets:2,target:'12–15',rir:'2–3',rest:'90–120 giây',hint:'Buổi 30/11: 25kg x15/15 RIR2/1. Bắt đầu 20kg, chỉ dùng 25kg nếu giữ được RIR2–3 và kỹ thuật tốt.'},
+      {id:'hip',weight:'30kg tổng',sets:2,target:'10–12',rir:'2–3',rest:'2 phút',hint:'Buổi 30/11: 30kg x10/10 RIR5/2. Không tăng tải trong buổi nếu set sau dễ chạm thất bại; tránh đau mông phải.'},
+      {id:'legcurl',weight:'15–20kg hai chân theo máy',sets:2,target:'10–12',rir:'3',rest:'90–120 giây',hint:'Tập cả hai chân ở mức vừa. Buổi 30/11 hai bên có chênh lệch khi tập đơn chân; không cần cố cân bằng bằng cách đẩy bên phải đến thất bại.'},
+      {id:'calf',weight:'50kg theo máy (tăng nếu vẫn giữ RIR)',sets:2,target:'12–15',rir:'2–3',rest:'90–120 giây',hint:'Buổi 30/11: 60kg x20/20/20, RIR1/1/0. Hôm nay ưu tiên 12–15 rep đúng biên độ, không thêm set và không đến thất bại.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'45–60',rir:'',rest:'60 giây',hint:'Thân người giữ ổn định, không võng lưng; dừng trước khi mất form.'}
+    ],
+    optional:[
+      {id:'stepdown',weight:'Không tạ',sets:1,target:'6–8 mỗi chân',rir:'',rest:'60 giây',hint:'Chỉ thêm nếu cả hai chân và gối đều thoải mái, không ảnh hưởng hồi phục.'},
+      {id:'walk',weight:'Đi bộ nhẹ',sets:1,target:'5–10',rir:'',rest:'',hint:'Có thể dùng để khởi động hoặc thả lỏng, không cần thiết nếu đã đủ thời gian.'}
     ]
   }
 };
