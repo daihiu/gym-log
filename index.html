@@ -206,6 +206,20 @@ const WORKOUT_CODES={
       {id:'stepdown',weight:'Không tạ',sets:1,target:'6–8 mỗi chân',rir:'',rest:'60 giây',hint:'Chỉ thêm nếu cả hai chân và gối đều thoải mái, không ảnh hưởng hồi phục.'},
       {id:'walk',weight:'Đi bộ nhẹ',sets:1,target:'5–10',rir:'',rest:'',hint:'Có thể dùng để khởi động hoặc thả lỏng, không cần thiết nếu đã đủ thời gian.'}
     ]
+  },
+  'G261209-UA':{
+    date:'2026-12-09',plan:'push',title:'Thứ Tư · UPPER A (bù buổi T3)',
+    note:'T3 08/12 nghỉ; chiều T4 09/12 tập UPPER A bù. LOWER 07/12: Squat Machine khởi động 15kg/bên ×10, set chính 20kg/bên ×12/11/11, RIR2/1/0,5; sau buổi bị đau đùi sau. Không tập chân hôm nay, không dùng leg drive mạnh hay gồng hông để nâng tạ. Nếu đau nhói, bầm, sưng, yếu chân hoặc đau khi đi lại, nghỉ và cân nhắc khám. Thứ Năm không mặc định ghép UPPER B nặng ngay sau UPPER A hôm nay; chờ log và hồi phục. Mục tiêu RIR 2–3, không đến thất bại hay thêm bài phát sinh.',
+    main:[
+      {id:'bench',weight:'7,5kg/bên + thanh đòn (thử tải giảm)',sets:3,target:'8–10',rir:'2–3',rest:'2–3 phút',hint:'01/12 10kg/bên x9/9/9 RIR 1/0,5/0, set cuối vừa chạm giá. Bắt đầu 7,5kg/bên để giữ 2–3 reps dự trữ. Có chốt an toàn/người hỗ trợ; không cố set đến giới hạn. Đặt chân ổn định, tránh đạp chân nếu đùi sau đau.'},
+      {id:'lat',weight:'30kg theo máy (chỉ nếu giữ RIR)',sets:2,target:'12–15',rir:'2–3',rest:'2 phút',hint:'Xen bài kéo sau Bench giúp tay đẩy nghỉ trước Incline. 03/12 30kg x17/16/15 RIR2 nhưng 3 set; hôm nay chỉ 2 set, dừng sớm nếu mỏi.'},
+      {id:'incline',weight:'7,5kg/tay (nếu có)',sets:2,target:'8–12',rir:'2–3',rest:'2 phút',hint:'01/12 10kg/tay x11/10/8 đều RIR0, không lặp lại. Đặt ghế ổn định, không dùng chân giật tạ lên nếu đau đùi sau.'},
+      {id:'row',weight:'30–32,5kg',sets:2,target:'10–12',rir:'2–3',rest:'2 phút',hint:'Neutral grip. 03/12 30kg x12/12/12 RIR2; hôm nay 2 set là đủ. Tựa chân nhẹ, không gồng đùi sau để lấy đà.'},
+      {id:'shoulder',weight:'5–7,5kg/tay',sets:2,target:'8–10',rir:'2–3',rest:'2 phút',hint:'01/12 10kg/tay x8/7/7 đều RIR0 và vai đã mỏi. Bắt đầu 5–7,5kg, dừng trước khi mất form. Nếu không đủ RIR2, giảm tải/bỏ set.'},
+      {id:'lateral',weight:'3–4kg/tay (nếu có)',sets:2,target:'12–15',rir:'2–3',rest:'90 giây',hint:'01/12 5kg/tay 15/13 RIR1/0. Vai giữa đã có đủ kích thích, không thêm Cable Lateral Raise. Giữ thân yên.'},
+      {id:'pushdown',weight:'15kg (có thể chỉnh theo máy)',sets:2,target:'10–15',rir:'2–3',rest:'90–120 giây',hint:'01/12 20kg 15/8 RIR0/0. Thử 15kg, dừng trước thất bại. Không thêm Overhead Extension hay bài tay sau.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
