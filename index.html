@@ -220,6 +220,17 @@ const WORKOUT_CODES={
       {id:'pushdown',weight:'15kg (có thể chỉnh theo máy)',sets:2,target:'10–15',rir:'2–3',rest:'90–120 giây',hint:'01/12 20kg 15/8 RIR0/0. Thử 15kg, dừng trước thất bại. Không thêm Overhead Extension hay bài tay sau.'}
     ],
     optional:[]
+  },
+  'G261210-UB':{
+    date:'2026-12-10',plan:'pull',title:'Thứ Năm · UPPER B NHẸ (nghỉ T6)',
+    note:'Hôm nay T5 10/12 bạn muốn tập, T6 11/12 nghỉ. Sau UPPER A 09/12: 18 hiệp, 10 hiệp RIR0; hiện còn đau ngực, vai và đùi sau. Đây là phiên UPPER B NGẮN, nhẹ có điều kiện, KHÔNG phải buổi nặng hay buổi bù. Chỉ thực hiện nếu cảm giác là mỏi cơ thông thường và các động tác khởi động không gây đau. Nếu đau ngực không rõ là đau cơ, đau nhói, đau khi nghỉ, khó thở hoặc đau lan: ngừng tập và cần đánh giá y tế; các dấu hiệu tim phổi cấp cứu cần xử trí cấp cứu. Không bài ngực/vai đẩy, không chân, không tập tới thất bại. Mỗi bài kiểm tra thử rất nhẹ, nghỉ đủ và có thể bỏ ngay nếu đau. T6 nghỉ hoàn toàn; trước cầu lông T7 kiểm tra lại đùi sau.',
+    main:[
+      {id:'row',weight:'20–25kg theo máy (nhẹ hơn mức 37,5kg hôm qua)',sets:2,target:'10–12',rir:'4–5',rest:'2 phút',hint:'Tay nắm neutral grip, kéo nhẹ không gồng đùi sau. ĐÃ ĐAU VAI: chỉ làm nếu vai/ngực không đau khi khởi động và lúc kéo; đau thì BỎ, không cố hoàn thành.'},
+      {id:'lat',weight:'20–25kg theo máy (giảm rõ)',sets:2,target:'10–12',rir:'4–5',rest:'2 phút',hint:'Kéo không giật, vai hoạt động trong biên độ dễ chịu. Đau vai khi kéo thì BỎ bài, không thay bằng kéo xà trợ lực.'},
+      {id:'ez',weight:'10kg tổng hoặc thanh nhẹ phù hợp',sets:2,target:'10–12',rir:'4–5',rest:'90–120 giây',hint:'Tay trước nhẹ, giữ vai và khuỷu tay ổn định. Nếu siết tay trước gây đau vai/ngực thì BỎ; không thêm Hammer Curl.'},
+      {id:'deadbug',weight:'Không tạ',sets:2,target:'8–10 mỗi bên',rir:'',rest:'60 giây',hint:'Bài core nhẹ, không kéo căng đùi sau. Nếu đùi sau đau khi duỗi chân thì giảm biên độ hoặc BỎ.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
