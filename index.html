@@ -232,6 +232,20 @@ const WORKOUT_CODES={
       {id:'deadbug',weight:'Không tạ',sets:2,target:'8–10 mỗi bên',rir:'',rest:'60 giây',hint:'Bài core nhẹ, không kéo căng đùi sau. Nếu đùi sau đau khi duỗi chân thì giảm biên độ hoặc BỎ.'}
     ],
     optional:[]
+  },
+  'G261214-UA':{
+    date:'2026-12-14',plan:'push',title:'Thứ Hai · UPPER A (sau cầu lông T7)',
+    note:'Cầu lông ngày 12/12 gây đau mông, đùi sau và bắp chân PHẢI; T5 10/12 không tập gym. Tập UPPER A trong mức không gây đau, không tập chân hay kéo giãn đùi sau. Nếu ngực/vai còn đau từ buổi 09/12 thì bỏ hoặc giảm các bài kích thích vùng đau. Hạn chế leg drive ở Bench, chống đỡ chân nhẹ ở Row, không gồng đùi sau khi setup DB. Chỉ tập khi chuyển động không gây đau và không ảnh hưởng dáng đi; đau nhói/đau lan, tê/yếu, sưng bắp chân phải => dừng và đi khám phù hợp. Mỗi hiệp chính RIR 3, không thêm bài phát sinh và không đẩy đến RIR 0. LOWER T3 chỉ chốt khi chân phải hết đau, không mặc định lên hard.',
+    main:[
+      {id:'bench',weight:'7,5kg/bên + thanh đòn',sets:2,target:'8–10',rir:'3',rest:'2–3 phút',hint:'09/12 10kg/bên + đòn x10/10/8 RIR1/0,5/0; giảm tải và dừng sớm. Đặt chân thoải mái, KHÔNG dùng leg drive mạnh khi mông/đùi sau phải còn đau. Nếu ngực/vai còn đau khi đẩy, BỎ bài.'},
+      {id:'lat',weight:'30kg',sets:2,target:'10–12',rir:'3',rest:'2 phút',hint:'09/12 37,5kg x12/12/10, RIR2/1/0; giảm xuống 30kg để bảo đảm RIR3. Không giật tạ hoặc nghiêng người quá mức.'},
+      {id:'incline',weight:'7,5kg/tay',sets:2,target:'8–12',rir:'3',rest:'2 phút',hint:'09/12 10kg/tay x11/10 RIR1/0. Kiểm tra vai/ngực đã hết đau trước khi tập. Không lấy đà bằng chân phải khi đưa tạ lên; nếu khó setup, bỏ bài.'},
+      {id:'row',weight:'30kg',sets:2,target:'10–12',rir:'3',rest:'2 phút',hint:'Tay nắm neutral grip, 09/12 37,5kg x12/12 RIR1/0. Ngồi vững, không rướn hông hay dùng đùi sau để kéo. Nếu chân phải căng/đau vì tư thế, đổi ghế/máy tựa ngực hoặc bỏ bài.'},
+      {id:'shoulder',weight:'5–7,5kg/tay',sets:2,target:'8–10',rir:'3',rest:'2 phút',hint:'09/12 10kg/tay x9/8 RIR0 cả hai. Dùng ghế tựa lưng, không đạp chân. Chỉ tập khi vai không đau; bỏ thay vì cố thêm set.'},
+      {id:'lateral',weight:'3–4kg/tay (nếu có)',sets:2,target:'12–15',rir:'3',rest:'90 giây',hint:'09/12 5kg x15/15 RIR1/0. Nâng không lấy đà, không cố đến thất bại; nếu vai còn đau, bỏ.'},
+      {id:'pushdown',weight:'15kg',sets:2,target:'10–15',rir:'3',rest:'90–120 giây',hint:'09/12 20kg x15/10 RIR0/0. Khóa khuỷu ở vị trí thoải mái, giữ thân thẳng. Không thêm EZ Curl hoặc Overhead Extension hôm nay.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
