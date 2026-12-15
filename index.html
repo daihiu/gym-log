@@ -299,6 +299,19 @@ const WORKOUT_CODES={
     ],
     optional:[]
   }
+,
+  'G261215-LM2':{
+    date:'2026-12-15',plan:'legs',title:'Thứ Ba · LOWER MIXED (2 chân + đơn chân trái)',
+    note:'LOWER MIXED cập nhật theo yêu cầu: BỎ bài ép chân một bên trên máy vì người tập thấy không an toàn. 5 bài / 9 hiệp: Squat Machine và Leg Extension hai chân; Single-leg Leg Curl và Single-leg Calf Raise CHỈ CHÂN TRÁI; Plank. Chân phải sau cầu lông 12/12 vẫn hơi ê mông/đùi sau/bắp chân: đây là buổi giảm khối lượng, KHÔNG phải LOWER HARD. Khởi động 5–10 phút rồi thử các động tác không đau. Tạ hai chân chỉ là mức tham khảo khi không đau; nếu đau tăng, đau nhói, lệch người hoặc không thể giữ chân phải thoải mái, BỎ bài. Bài đơn chân phải có điểm tựa vững và không đòi hỏi chân phải chống/đỡ tải. RIR ít nhất 4–5, không thêm hiệp, không tập đến thất bại, không tập bù chân nặng T4/T5. Khi hết đau mới trở lại phân bổ hai chân cân bằng; đau một bên tái diễn sau cầu lông nên cân nhắc vật lý trị liệu thể thao.',
+    main:[
+      {id:'squatmachine',weight:'20kg/bên chỉ khi khởi động KHÔNG đau',sets:2,target:'5–6',rir:'4–5+',rest:'2–3 phút',hint:'07/12: 20kg/bên x12/11/11 ở RIR2/1/0,5. Hôm nay giảm reps rõ; thử khởi động không tạ và tạ nhẹ. Nếu cảm giác ê ở chân phải tăng, mất cân bằng hoặc đổi kỹ thuật thì bỏ máy, không cố giữ tải.'},
+      {id:'legextension',weight:'20kg theo máy (2 chân)',sets:2,target:'6–8',rir:'4–5+',rest:'90–120 giây',hint:'2 chân, nhịp đều, không cố hạ tạ chậm quá mức và không đến mỏi. Nếu chân phải khó chịu trong chuyển động thì bỏ; không cố tập đến đủ reps.'},
+      {id:'singlelegcurl',weight:'CHỈ TRÁI: thử 5–10kg hoặc nấc nhẹ phù hợp',sets:2,target:'8–10 bên trái',rir:'4–5+',rest:'90 giây',hint:'Ưu tiên cô lập đùi sau trái; chân phải ở vị trí nghỉ, không bị con lăn đè hay cần tạo lực. Nếu máy không cho phép tập một chân đúng kỹ thuật thì bỏ.'},
+      {id:'singlecalf',weight:'CHỈ TRÁI: trọng lượng cơ thể, tay vịn chắc chắn',sets:1,target:'10–12 bên trái',rir:'4–5+',rest:'60–90 giây',hint:'Đứng trên chân trái và dùng hai tay giữ điểm tựa vững. Chân phải không làm chân trụ. Nếu không thể giữ thăng bằng an toàn mà không chống chân phải thì bỏ, không dùng Squat Machine một chân.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'30–40',rir:'',rest:'60 giây',hint:'Giữ thân ổn định, không cố gồng đến run hoặc để chân phải đau; nếu mông/đùi sau/bắp chân phải bị kích thích thì bỏ.'}
+    ],
+    optional:[]
+  }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
 
