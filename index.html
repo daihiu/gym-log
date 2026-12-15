@@ -260,6 +260,20 @@ const WORKOUT_CODES={
       {id:'plank',weight:'Không tạ',sets:2,target:'30–40',rir:'',rest:'60 giây',hint:'Chỉ plank khi không kích thích mông/đùi sau. Siết bụng nhẹ, không kéo dài thời gian hoặc gồng tới run. Nếu đau, bỏ hoặc chuyển sang nghỉ.'}
     ],
     optional:[]
+  },
+  'G261215-LR2':{
+    date:'2026-12-15',plan:'legs',title:'Thứ Ba · LOWER GIẢM REPS – GIỮ TẠ (có điều kiện)',
+    note:'Theo yêu cầu giữ tạ quen thuộc nhưng GIẢM REPS: Squat Machine 20kg/BÊN, Leg Extension 20kg, Hip Thrust 40kg TỔNG, RDL tham chiếu 5kg/bên + đòn (tạ thực tế buổi 07/12 chưa ghi), Leg Curl 20kg, Calf Raise 70kg theo máy. KHÔNG PHẢI LOWER HARD. Sau cầu lông T7 12/12 vẫn hơi đau mông/đùi sau/bắp chân PHẢI; giảm reps không làm tải nặng trở nên an toàn khi cơ còn đau. Khởi động 5–8 phút + test squat không tạ, gập hông, nhón gót; chỉ vào tạ quen thuộc nếu không đau trong chuyển động và không làm dáng đi lệch. Nếu đau nhói hoặc tăng đau, BỎ ngay bài đó, KHÔNG cố đủ hiệp, không thay bằng biến thể khó. Ưu tiên bỏ các bài kích thích vùng đang đau, nhất là Hip Thrust/RDL/Leg Curl/Calf Raise. Nếu đau xuất hiện ngay lúc khởi động, chuyển thành đi bộ nhẹ không đau hoặc nghỉ, không tập tạ. Set tối đa như ghi, không phát sinh, giữ ít nhất RIR5. Không bù LOWER HARD vào T4/T5. Nếu đau dai dẳng một bên/tái phát liên tục, cần chuyên viên y học thể thao hoặc vật lý trị liệu đánh giá.',
+    main:[
+      {id:'squatmachine',weight:'20kg/bên (mức set chính 07/12)',sets:2,target:'5–6',rir:'5+',rest:'2–3 phút',hint:'Giữ 20kg/bên chỉ khi khởi động không đau chân phải; 07/12 đã 12/11/11 reps nhưng sát thất bại. Hôm nay tối đa 5–6 reps, không tới mỏi và không tăng tạ. Nếu đau mông/đùi sau/bắp chân phải hoặc đứng lệch thì BỎ.'},
+      {id:'legextension',weight:'20kg theo máy (mức set cuối 07/12)',sets:2,target:'6–8',rir:'5+',rest:'90–120 giây',hint:'07/12 set cuối 20kg x15 RIR0. Chỉ 6–8 reps mỗi set, tốc độ kiểm soát bình thường, không cố xuống chậm gây mỏi quá mức. Nếu đau gối/chân phải thì bỏ.'},
+      {id:'hip',weight:'40kg tổng (20kg/bên; mức 07/12)',sets:1,target:'5–6',rir:'5+',rest:'2 phút',hint:'MÔNG PHẢI đang còn đau: kiểm tra 3–5 reps không tạ trước. Nếu còn đau dù nhẹ, BỎ bài dù tạ quen thuộc; không cố chịu đau để đạt 5–6 reps.'},
+      {id:'rdl',weight:'5kg/bên + thanh đòn (THAM CHIẾU, chưa xác nhận tạ thực tế 07/12)',sets:1,target:'5–6',rir:'5+',rest:'2 phút',hint:'Đùi sau phải còn đau: thử hip hinge KHÔNG tạ, biên độ ngắn trước. Chỉ cầm đòn nếu hoàn toàn không đau; không kéo giãn sâu, không xuống quá thấp. Có cảm giác căng/đau tăng thì BỎ.'},
+      {id:'legcurl',weight:'20kg theo máy (mức 07/12)',sets:1,target:'6–8',rir:'5+',rest:'90 giây',hint:'07/12 20kg 16/12 RIR1/0. Chỉ tập 6–8 reps nếu đùi sau phải không đau khi thử nhẹ; nếu còn đau, BỎ. Không tập riêng một chân để bù.'},
+      {id:'calf',weight:'70kg theo Squat Machine (mức 07/12)',sets:1,target:'8–10',rir:'5+',rest:'90–120 giây',hint:'07/12 70kg 20/18 RIR2. Nếu nhón gót KHÔNG tạ còn đau bắp chân phải, BỎ máy hoàn toàn. Không tăng tạ/không tập một chân.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'30–40',rir:'',rest:'60 giây',hint:'Không phải bài tạ nên giữ thời gian ngắn. Nếu plank làm đau mông/đùi sau phải thì bỏ; không cố kéo dài.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
