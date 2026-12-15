@@ -285,6 +285,19 @@ const WORKOUT_CODES={
       {id:'singlecalf',weight:'CHÂN TRÁI: trọng lượng cơ thể, tay vịn chắc chắn',sets:1,target:'8–12 bên trái',rir:'4–5',rest:'60–90 giây',hint:'Chống cả hai tay vào điểm tựa, chỉ chân trái nhón gót; chân phải không chống sàn, không cần tăng tạ. Nếu không giữ thăng bằng an toàn khi chân phải không hỗ trợ, BỎ. Không dùng Squat Machine 70kg cho một chân.'}
     ],
     optional:[]
+  },
+  'G261215-LM':{
+    date:'2026-12-15',plan:'legs',title:'Thứ Ba · LOWER MIXED (2 chân + đơn chân trái)',
+    note:'Buổi LOWER giảm khối lượng sau cầu lông T7 12/12: còn hơi ê mông, đùi sau, bắp chân phải. CHỐT 6 BÀI / 10 SET: Squat Machine và Leg Extension hai chân; Single-leg Leg Press, Leg Curl, Calf Raise CHỈ BÊN TRÁI; Plank. KHÔNG phải LOWER HARD. Khởi động nhẹ 5–10 phút và thử động tác không tạ. Chỉ dùng tải tham khảo hai chân nếu hoàn toàn không đau khi khởi động và vào set; nếu đau tăng, đau nhói, lệch tư thế hoặc cần lấy lực chân phải để làm bài đơn chân thì BỎ bài. Chân phải không cần chịu tải ở 3 bài đơn chân; không tập lunge, RDL hay Hip Thrust hôm nay. Tổng tối đa 10 set, RIR ít nhất 4–5 (không đến thất bại); không thêm bài phát sinh, không bù buổi chân nặng vào T4/T5. Khi hết đau mới tập lại cân bằng hai bên. Nếu đau một bên tái phát sau cầu lông nên cân nhắc đánh giá vật lý trị liệu thể thao.',
+    main:[
+      {id:'squatmachine',weight:'20kg/bên chỉ khi khởi động KHÔNG đau',sets:2,target:'5–6',rir:'4–5+',rest:'2–3 phút',hint:'07/12: 20kg/bên x12/11/11 ở RIR2/1/0,5. Hôm nay giảm reps rõ; thử khởi động không tạ và tạ nhẹ. Nếu cảm giác ê ở chân phải tăng, mất cân bằng hoặc đổi kỹ thuật thì bỏ máy, không cố giữ tải.'},
+      {id:'legextension',weight:'20kg theo máy (2 chân)',sets:2,target:'6–8',rir:'4–5+',rest:'90–120 giây',hint:'2 chân, nhịp đều, không cố hạ tạ chậm quá mức và không đến mỏi. Nếu chân phải khó chịu trong chuyển động thì bỏ; không cố tập đến đủ reps.'},
+      {id:'singlelegpress',weight:'CHỈ TRÁI: thử mức nhẹ nhất an toàn theo máy',sets:1,target:'6–8 bên trái',rir:'4–5+',rest:'2 phút',hint:'Máy phải hỗ trợ leg press 1 chân an toàn, lưng và hông tựa vững; chân phải không chống, không cần giữ bệ, không xoay hông. Không dùng mức tạ Leg Press 2 chân trước đây. Nếu chân phải phải tham gia hoặc bệ mất cân bằng thì bỏ.'},
+      {id:'singlelegcurl',weight:'CHỈ TRÁI: thử 5–10kg hoặc nấc nhẹ phù hợp',sets:2,target:'8–10 bên trái',rir:'4–5+',rest:'90 giây',hint:'Ưu tiên cô lập đùi sau trái; chân phải ở vị trí nghỉ, không bị con lăn đè hay cần tạo lực. Nếu máy không cho phép tập một chân đúng kỹ thuật thì bỏ.'},
+      {id:'singlecalf',weight:'CHỈ TRÁI: trọng lượng cơ thể, tay vịn chắc chắn',sets:1,target:'10–12 bên trái',rir:'4–5+',rest:'60–90 giây',hint:'Đứng trên chân trái và dùng hai tay giữ điểm tựa vững. Chân phải không làm chân trụ. Nếu không thể giữ thăng bằng an toàn mà không chống chân phải thì bỏ, không dùng Squat Machine một chân.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'30–40',rir:'',rest:'60 giây',hint:'Giữ thân ổn định, không cố gồng đến run hoặc để chân phải đau; nếu mông/đùi sau/bắp chân phải bị kích thích thì bỏ.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
