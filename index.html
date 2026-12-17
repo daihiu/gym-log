@@ -311,6 +311,18 @@ const WORKOUT_CODES={
       {id:'plank',weight:'Không tạ',sets:2,target:'30–40',rir:'',rest:'60 giây',hint:'Giữ thân ổn định, không cố gồng đến run hoặc để chân phải đau; nếu mông/đùi sau/bắp chân phải bị kích thích thì bỏ.'}
     ],
     optional:[]
+  },
+  'G261217-UB':{
+    date:'2026-12-17',plan:'pull',title:'Thứ Năm · UPPER B (kiểm soát hồi phục trước cầu lông)',
+    note:'Sau UPPER A T2 14/12: 22 hiệp, phần lớn RIR<=1. LOWER MIXED T3 15/12: thực tế 18 hiệp tính cả lunge trái 2 và gập bụng dốc 3 (cả 3 RIR0); Leg Curl tập cả trái và phải; từng bị đau mông/đùi sau/bắp chân phải sau cầu lông. T5 17/12 chỉ UPPER B vừa phải, không thêm chân/lunge/calf/cardio nặng, dành hồi phục tới T7. Khởi động 5 phút không ảnh hưởng chân. Chỉ tập nếu cơ vai/ngực/tay và tư thế máy không làm đau; bỏ Pec Deck nếu ngực/vai còn mỏi đau. Năm bài tối đa 9 hiệp, RIR3–4, nghỉ 90–150 giây, không thêm set hoặc bài phát sinh. Nếu chân phải còn đau khi đi/chạy/đổi hướng T7, hoãn cầu lông cường độ cao; nếu đau bên phải tái diễn, cân nhắc chuyên viên vật lý trị liệu thể thao.',
+    main:[
+      {id:'row',weight:'30kg (neutral grip)',sets:2,target:'10–12',rir:'3–4',rest:'2 phút',hint:'14/12 37,5kg x12/12/11 RIR2/1/0. Hôm nay chỉ 2 hiệp, không rướn hông/đạp chân mạnh; tránh đau mông/đùi sau phải. Giảm tạ nếu RIR<3.'},
+      {id:'lat',weight:'30kg',sets:2,target:'12–15',rir:'3–4',rest:'2 phút',hint:'14/12 37,5kg x12/12/11 RIR1/0,5/0. Tập kỹ thuật, không giật hay thêm hiệp thứ ba. Nếu vai đau thì bỏ.'},
+      {id:'reversepec',weight:'5kg theo máy (hoặc nấc nhẹ phù hợp)',sets:2,target:'12–15',rir:'3–4',rest:'90–120 giây',hint:'Vai sau đủ kích thích ở 2 set, không kéo quá tầm hay tới giới hạn. Nếu còn đau vai sau UPPER A thì bỏ bài.'},
+      {id:'pec',weight:'10–12,5kg theo máy nếu ngực/vai hết đau',sets:1,target:'10–12',rir:'3–4',rest:'90–120 giây',hint:'Ngực đã có 3+3 set đẩy nặng ngày T2. Pec Deck chỉ 1 hiệp tùy điều kiện, bỏ hoàn toàn nếu ngực hoặc vai còn đau hoặc căng bất thường.'},
+      {id:'ez',weight:'10–12,5kg tổng (chỉnh theo RIR)',sets:2,target:'10–12',rir:'3–4',rest:'90–120 giây',hint:'Ngày T2 EZ Curl đã thêm 3 hiệp RIR sát giới hạn. Hôm nay giảm tải và chỉ 2 hiệp, không thêm Hammer Curl, không đến RIR0.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
