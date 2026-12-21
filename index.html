@@ -323,6 +323,20 @@ const WORKOUT_CODES={
       {id:'ez',weight:'10–12,5kg tổng (chỉnh theo RIR)',sets:2,target:'10–12',rir:'3–4',rest:'90–120 giây',hint:'Ngày T2 EZ Curl đã thêm 3 hiệp RIR sát giới hạn. Hôm nay giảm tải và chỉ 2 hiệp, không thêm Hammer Curl, không đến RIR0.'}
     ],
     optional:[]
+  },
+  'G261221-UA':{
+    date:'2026-12-21',plan:'push',title:'Thứ Hai · UPPER A (giữ tạ, kiểm soát RIR)',
+    note:'Thân trên đã hồi phục, chân phải vẫn hơi đau. UPPER A tập bình thường có kiểm soát: 15 hiệp tối đa, RIR2–3, giữ tạ quen thuộc nếu kỹ thuật và khởi động ổn; dừng sớm nếu chạm RIR2, không cố đạt số reps, không thêm hiệp hoặc bài. Không tập chân, hạn chế leg drive và các tư thế gây đau chân phải; nếu đau khi setup hoặc khi tập, giảm tải hoặc bỏ bài. Tuần trước UPPER A 22 hiệp và UPPER B 14 hiệp, nhiều hiệp sát thất bại: chưa cần tăng volume. LOWER T3 22/12 chỉ cấp mã sau khi nhận tình trạng hồi phục chân phải; chưa xác nhận thời lượng/cường độ cầu lông 19/12. Đau mông/đùi sau/bắp chân một bên tái diễn nên được đánh giá bởi chuyên viên y học thể thao/vật lý trị liệu.',
+    main:[
+      {id:'bench',weight:'10kg/bên + thanh đòn (nếu giữ RIR)',sets:3,target:'7–8',rir:'2–3',rest:'2–3 phút',hint:'14/12 10kg ghi trong log x10/10/10 RIR1/1/0; giả định cùng quy ước kg/bên như trước, xác nhận lúc tập. Không leg drive mạnh, dùng chốt an toàn/người hỗ trợ. Nếu không giữ được RIR2 thì giảm reps hoặc tạ.'},
+      {id:'lat',weight:'37,5kg',sets:2,target:'9–11',rir:'2–3',rest:'2 phút',hint:'17/12 37,5kg x12/12 RIR2,5/1. Giữ 2 hiệp, không cố 12 reps nếu sát thất bại; không giật người.'},
+      {id:'incline',weight:'10kg/tay',sets:2,target:'8–9',rir:'2–3',rest:'2 phút',hint:'14/12 DB 10kg/tay x12/10 RIR0,5/0,5. Không dùng chân phải lấy đà đưa tạ lên ghế; nếu setup đau thì bỏ hoặc chọn máy có tựa lưng.'},
+      {id:'row',weight:'37,5kg (neutral grip)',sets:2,target:'8–10',rir:'2–3',rest:'2 phút',hint:'17/12 37,5kg x12/12 RIR0,5/0. Không rướn hông hoặc đạp chân mạnh; nếu không thể ngồi thoải mái, chọn máy tựa ngực hoặc bỏ bài.'},
+      {id:'shoulder',weight:'7,5–10kg/tay tùy RIR',sets:2,target:'6–8',rir:'2–3',rest:'2 phút',hint:'14/12 10kg/tay x9/9 RIR0 cả hai. Ưu tiên 7,5kg nếu vai đã mỏi sau các bài đẩy. Ghế tựa lưng, không dùng chân lấy đà.'},
+      {id:'lateral',weight:'5kg/tay',sets:2,target:'12–15',rir:'2–3',rest:'90 giây',hint:'14/12 5kg x15/15/15 RIR3/2/1. Chỉ 2 hiệp, không lấy đà; ngồi nếu đứng làm chân phải khó chịu.'},
+      {id:'pushdown',weight:'20kg',sets:2,target:'8–12',rir:'2–3',rest:'90–120 giây',hint:'14/12 20kg x15/12 RIR0/0. Dừng ở RIR2–3, không cần cố đủ 12 reps. Nếu đứng gây đau chân phải thì bỏ. Không thêm bài tay trước.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
