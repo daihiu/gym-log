@@ -350,6 +350,19 @@ const WORKOUT_CODES={
       {id:'plank',weight:'Không tạ',sets:2,target:'40–50',rir:'',rest:'60 giây',hint:'Giữ thân ổn định, không cố quá thời gian hoặc gồng đến đau. Không thêm gập bụng tới thất bại.'}
     ],
     optional:[]
+  },
+  'G261222-LH':{
+    date:'2026-12-22',plan:'legs',title:'Thứ Ba · LOWER HARD (chỉ khi hết đau)',
+    note:'Phương án HARD theo yêu cầu, chỉ áp dụng khi chân phải đã hết đau trong sinh hoạt và khi khởi động tăng tải từng bước, không lệch lực hay đổi dáng đi. Báo hồi phục 95% không đồng nghĩa đủ điều kiện tập nặng; nếu vẫn còn đau thì KHÔNG áp dụng bản HARD, dùng G261222-LM ở mức không đau hoặc nghỉ chân nếu triệu chứng còn xuất hiện khi vận động. Khởi động nhẹ 5–10 phút, thử squat không tạ, gập hông, glute bridge và nhón gót hai chân; sau đó tăng tải từ mức nhẹ. Tối đa 11 hiệp tạ + 2 plank, không thêm bài, không tới thất bại. Ưu tiên đùi trước; chuỗi cơ phía sau giữ tải quen thuộc và RIR3–4, tạm bỏ RDL, lunge có tạ và leg press một chân. Nếu đau xuất hiện khi tập thì dừng bài gây đau, không cố bù. Không tập chân bù T4/T5; theo dõi tối nay và sáng mai. Chỉ đánh cầu lông T7 nếu chạy, tăng tốc, lunge và đổi hướng không đau. Vì đau mông/đùi sau/bắp chân phải đã tái diễn nhiều lần, nên được chuyên viên y học thể thao/vật lý trị liệu đánh giá.',
+    main:[
+      {id:'squatmachine',weight:'20kg/bên nếu khởi động tăng tải không đau',sets:3,target:'8–10',rir:'2–3',rest:'2–3 phút',hint:'15/12 x8/8 RIR4/4 ở 20kg (giả định kg/bên theo quy ước trước). Giữ mức tạ, chỉ tăng reps trong giới hạn RIR. Không thêm tạ; nếu đau hoặc lệch lực thì dừng.'},
+      {id:'hip',weight:'30–40kg tổng',sets:2,target:'8–10',rir:'3–4',rest:'2 phút',hint:'15/12 40kg x8/8 RIR4/3. Thử glute bridge không tạ, tăng tải từ thấp nếu hoàn toàn không đau; không cố giữ 40kg nếu mông phải khó chịu.'},
+      {id:'legextension',weight:'20kg theo máy',sets:2,target:'12–13',rir:'2–3',rest:'90–120 giây',hint:'15/12 20kg x15/15 RIR2/0,5. Dừng sớm khi chạm RIR2, không cố 15 reps, không tăng tải.'},
+      {id:'legcurl',weight:'15–20kg theo máy, hai chân',sets:2,target:'8–10',rir:'3–4',rest:'90–120 giây',hint:'07/12 dùng 20kg hai chân; 15/12 tập đơn chân. Tăng dần từ nấc nhẹ. Chỉ thực hiện nếu đùi sau phải không đau, không lệch lực; không tập thêm RDL.'},
+      {id:'calf',weight:'50–60kg theo máy, hai chân',sets:2,target:'12–15',rir:'3–4',rest:'90–120 giây',hint:'15/12 60kg x25/20/20. Giữ tối đa 15 reps mỗi hiệp. Chỉ tập nếu nhón gót và khởi động với tải nhẹ hoàn toàn không đau. Không nhún bật hoặc thêm set.'},
+      {id:'plank',weight:'Không tạ',sets:2,target:'45–60',rir:'',rest:'60 giây',hint:'Giữ thân ổn định; dừng trước khi mất kỹ thuật. Không thêm gập bụng tới thất bại.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
