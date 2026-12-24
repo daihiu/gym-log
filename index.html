@@ -363,6 +363,19 @@ const WORKOUT_CODES={
       {id:'plank',weight:'Không tạ',sets:2,target:'45–60',rir:'',rest:'60 giây',hint:'Giữ thân ổn định; dừng trước khi mất kỹ thuật. Không thêm gập bụng tới thất bại.'}
     ],
     optional:[]
+  },
+  'G261224-UB':{
+    date:'2026-12-24',plan:'pull',title:'Thứ Năm · UPPER B (trước cầu lông)',
+    note:'LOWER HARD 22/12: 13 hiệp tạ (0 RIR0; 11 hiệp RIR>=2) và 2 hiệp bụng ghi chú. UPPER A 21/12: 19 hiệp tạ và 2 hiệp bụng; 6 hiệp tạ RIR0. Hôm nay tập thân trên nếu đã hồi phục và tư thế không gây đau chân phải. Giữ tạ quen thuộc nếu đạt RIR, tối đa 11 hiệp, không tăng tải hay thêm bài. Không tập chân/core nặng, tránh lấy đà bằng chân hoặc hông. Nếu còn đau vai/ngực/tay thì giảm hoặc bỏ bài gây đau. Chưa biết phản ứng chân sau LOWER 22/12, không mặc định đủ điều kiện đánh cầu T7 26/12. Chỉ trở lại cầu lông khi đi, chạy, tăng tốc, lunge và đổi hướng không đau; đau mông/đùi sau/bắp chân phải tái diễn nên đánh giá chuyên môn. Chờ cập nhật cầu lông và hồi phục trước khi chốt lịch tuần sau.',
+    main:[
+      {id:'lat',weight:'37,5kg',sets:2,target:'10–11',rir:'2–3',rest:'2 phút',hint:'17/12 37,5kg x12/12 RIR2,5/1 khi tập đầu buổi. Dừng ở RIR2–3, không cố 12 reps nếu không giữ được RIR.'},
+      {id:'chestrow',weight:'25–30kg/bên nếu cùng máy và đạt RIR',sets:2,target:'8–10 mỗi bên',rir:'2–3',rest:'2 phút',hint:'Thay Seated Cable Row bằng Chest-supported Row hôm nay, không cộng thêm một bài kéo ngang nữa. 21/12 x11/10 RIR1/1 nhưng chưa ghi tạ thực tế. Thử nhẹ, tựa ngực chắc, chân không đạp lấy đà. Nếu máy khác chọn lại tải.'},
+      {id:'reversepec',weight:'5kg theo máy',sets:2,target:'10–15',rir:'2–3',rest:'90–120 giây',hint:'17/12 5kg x15/10 RIR2/2. Giữ tải, không kéo quá tầm hoặc đến thất bại.'},
+      {id:'pec',weight:'10kg theo máy',sets:2,target:'10–12',rir:'2–3',rest:'90–120 giây',hint:'17/12 10kg x15/10 RIR0,5/2. Chỉ tập nếu ngực/vai đã hồi phục. Dừng sớm theo RIR.'},
+      {id:'ez',weight:'15kg tổng',sets:2,target:'10–12',rir:'2–3',rest:'90–120 giây',hint:'17/12 15kg x15/12 RIR1/0; 21/12 cũng có 2 hiệp RIR0. Giữ tải nếu đủ RIR, không thêm hammer curl hoặc hiệp thứ ba.'},
+      {id:'pushdown',weight:'15–20kg theo máy',sets:1,target:'10–12',rir:'3',rest:'90 giây',hint:'Một hiệp tay sau để duy trì, chỉ khi đứng thoải mái không đau chân; không tập tới thất bại. 21/12 chưa ghi tạ thực tế.'}
+    ],
+    optional:[]
   }
 };
 function spec(id,plan){const b=find(id);if(!b)return null;const x={...b,...PRESETS[id]};if(id==='row'){x.sets=plan==='push'?2:3;x.role=plan==='pull'?'CHỦ LỰC':'CHÍNH';x.rir=plan==='pull'?'2':'2–3';x.rest=plan==='push'?'90–120 giây':'2 phút'}if(!x.rir&&x.unit==='reps'&&!['balance','stepdown'].includes(id))x.rir=plan==='legs'?'3':'2–3';return x}
